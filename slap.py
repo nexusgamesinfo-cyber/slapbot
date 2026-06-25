@@ -1,6 +1,7 @@
 import os
 import random
 
+import aiohttp
 import discord
 from discord.ext import commands
 from discord import app_commands
@@ -163,10 +164,49 @@ kill_gifs = [
     "https://media.tenor.com/8y7u6i5o4pQAAAAC/final-blow.gif",
 ]
 
+action_gif_endpoints = {
+    "slap": "slap",
+    "punch": "bonk",
+    "kick": "kick",
+    "hug": "hug",
+    "pat": "pat",
+    "bite": "bite",
+    "kiss": "kiss",
+    "poke": "poke",
+    "kill": "kill",
+}
+
+
+async def fetch_action_gif(
+    action_key: str,
+    fallback_urls: list[str],
+) -> str:
+    endpoint = action_gif_endpoints.get(action_key)
+
+    if endpoint:
+        api_url = f"https://api.waifu.pics/sfw/{endpoint}"
+
+        try:
+            timeout = aiohttp.ClientTimeout(total=5)
+
+            async with aiohttp.ClientSession(timeout=timeout) as session:
+                async with session.get(api_url) as response:
+                    if response.status == 200:
+                        data = await response.json()
+                        gif_url = data.get("url")
+
+                        if isinstance(gif_url, str) and gif_url.startswith("http"):
+                            return gif_url
+        except Exception:
+            pass
+
+    return random.choice(fallback_urls)
+
 
 async def send_action_response(
     interaction: discord.Interaction,
     member: discord.Member,
+    action_key: str,
     emoji: str,
     action_messages: list[str],
     gif_urls: list[str],
@@ -181,7 +221,12 @@ async def send_action_response(
         description=description,
         color=discord.Color.random()
     )
-    embed.set_image(url=random.choice(gif_urls))
+
+    gif_url = await fetch_action_gif(
+        action_key=action_key,
+        fallback_urls=gif_urls,
+    )
+    embed.set_image(url=gif_url)
 
     await interaction.response.send_message(embed=embed)
 
@@ -219,6 +264,7 @@ async def slap(
     await send_action_response(
         interaction=interaction,
         member=member,
+        action_key="slap",
         emoji="👋",
         action_messages=slap_messages,
         gif_urls=slap_gifs,
@@ -235,6 +281,7 @@ async def punch(
     await send_action_response(
         interaction=interaction,
         member=member,
+        action_key="punch",
         emoji="🥊",
         action_messages=punch_messages,
         gif_urls=punch_gifs,
@@ -251,6 +298,7 @@ async def kick(
     await send_action_response(
         interaction=interaction,
         member=member,
+        action_key="kick",
         emoji="🦵",
         action_messages=kick_messages,
         gif_urls=kick_gifs,
@@ -267,6 +315,7 @@ async def hug(
     await send_action_response(
         interaction=interaction,
         member=member,
+        action_key="hug",
         emoji="🤗",
         action_messages=hug_messages,
         gif_urls=hug_gifs,
@@ -283,6 +332,7 @@ async def pat(
     await send_action_response(
         interaction=interaction,
         member=member,
+        action_key="pat",
         emoji="🖐️",
         action_messages=pat_messages,
         gif_urls=pat_gifs,
@@ -299,6 +349,7 @@ async def bite(
     await send_action_response(
         interaction=interaction,
         member=member,
+        action_key="bite",
         emoji="🦷",
         action_messages=bite_messages,
         gif_urls=bite_gifs,
@@ -315,6 +366,7 @@ async def kiss(
     await send_action_response(
         interaction=interaction,
         member=member,
+        action_key="kiss",
         emoji="💋",
         action_messages=kiss_messages,
         gif_urls=kiss_gifs,
@@ -331,6 +383,7 @@ async def poke(
     await send_action_response(
         interaction=interaction,
         member=member,
+        action_key="poke",
         emoji="👉",
         action_messages=poke_messages,
         gif_urls=poke_gifs,
@@ -347,6 +400,7 @@ async def kill(
     await send_action_response(
         interaction=interaction,
         member=member,
+        action_key="kill",
         emoji="☠️",
         action_messages=kill_messages,
         gif_urls=kill_gifs,
