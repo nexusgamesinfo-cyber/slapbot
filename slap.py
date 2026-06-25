@@ -84,6 +84,100 @@ poke_messages = [
     "repeatedly poked",
 ]
 
+kill_messages = [
+    "eliminated",
+    "destroyed",
+    "finished",
+    "annihilated",
+]
+
+slap_gifs = [
+    "https://media.tenor.com/Ws6Dm1ZW_vMAAAAC/girl-slap.gif",
+    "https://media.tenor.com/m6f7nN8FqQ8AAAAC/anime-slap.gif",
+    "https://media.tenor.com/3St7a2R0E7kAAAAC/slap-anime.gif",
+    "https://media.tenor.com/4qC6wH0m6wEAAAAC/anime-girl-slap.gif",
+    "https://media.tenor.com/0xLrrp4fA7QAAAAC/slap.gif",
+]
+
+punch_gifs = [
+    "https://media.tenor.com/fxkV4D7g7YQAAAAC/anime-punch.gif",
+    "https://media.tenor.com/JM-6A7N6gYUAAAAC/punch-anime.gif",
+    "https://media.tenor.com/6a42M7E8ptUAAAAC/punch.gif",
+    "https://media.tenor.com/vWqL7QkHfmoAAAAC/anime-fight.gif",
+    "https://media.tenor.com/M0h6N2O4m2QAAAAC/one-punch-man-punch.gif",
+]
+
+kick_gifs = [
+    "https://media.tenor.com/0v5N7v8x2XwAAAAC/anime-kick.gif",
+    "https://media.tenor.com/2i8h5v9P7gQAAAAC/kick-anime.gif",
+    "https://media.tenor.com/4hJf1Hj4b1kAAAAC/roundhouse-kick.gif",
+    "https://media.tenor.com/9m2j2m2h5mQAAAAC/anime-fight-kick.gif",
+    "https://media.tenor.com/3n9t9n7l7oQAAAAC/kick.gif",
+]
+
+hug_gifs = [
+    "https://media.tenor.com/3x63SNMKPogAAAAC/anime-hug.gif",
+    "https://media.tenor.com/r21oQh2G0uIAAAAC/hug-anime.gif",
+    "https://media.tenor.com/xI8X94Z_emgAAAAC/anime-couple-hug.gif",
+    "https://media.tenor.com/2oQxM8n8YfYAAAAC/hug.gif",
+    "https://media.tenor.com/4fR9h6h2J2MAAAAC/cute-hug.gif",
+]
+
+pat_gifs = [
+    "https://media.tenor.com/L2y6w5f8w5QAAAAC/anime-head-pat.gif",
+    "https://media.tenor.com/3X6R4N4l2oQAAAAC/headpat-anime.gif",
+    "https://media.tenor.com/v6x2g6f3jXkAAAAC/pat-anime.gif",
+    "https://media.tenor.com/5g2w3g7h9QIAAAAC/head-pat.gif",
+    "https://media.tenor.com/8i9c6e5g4fQAAAAC/anime-pat.gif",
+]
+
+bite_gifs = [
+    "https://media.tenor.com/0N7x8l9g5QkAAAAC/anime-bite.gif",
+    "https://media.tenor.com/2h6x5s8d9fQAAAAC/bite-anime.gif",
+    "https://media.tenor.com/4h5g6f7d8sQAAAAC/nibble-anime.gif",
+    "https://media.tenor.com/6j7k8l9m0nQAAAAC/anime-love-bite.gif",
+    "https://media.tenor.com/9a8s7d6f5gQAAAAC/bite.gif",
+]
+
+kiss_gifs = [
+    "https://media.tenor.com/5Q0s4jvQfK8AAAAC/anime-kiss.gif",
+    "https://media.tenor.com/2j8h4k6l9mQAAAAC/kiss-anime.gif",
+    "https://media.tenor.com/8d7f6g5h4jQAAAAC/cute-kiss.gif",
+    "https://media.tenor.com/1f2g3h4j5kQAAAAC/love-kiss.gif",
+    "https://media.tenor.com/7h6g5f4d3sQAAAAC/kiss.gif",
+]
+
+poke_gifs = [
+    "https://media.tenor.com/3m5n7b9v1cQAAAAC/anime-poke.gif",
+    "https://media.tenor.com/6v5c4x3z2aQAAAAC/poke-anime.gif",
+    "https://media.tenor.com/9z8x7c6v5bQAAAAC/poke.gif",
+    "https://media.tenor.com/2b3n4m5k6jQAAAAC/annoying-poke.gif",
+    "https://media.tenor.com/1a2s3d4f5gQAAAAC/poke-cute.gif",
+]
+
+kill_gifs = [
+    "https://media.tenor.com/9A5M5dX4A9YAAAAC/anime-fight.gif",
+    "https://media.tenor.com/7m8n9b0v1cQAAAAC/sword-anime.gif",
+    "https://media.tenor.com/4f5g6h7j8kQAAAAC/battle-anime.gif",
+    "https://media.tenor.com/2q3w4e5r6tQAAAAC/anime-attack.gif",
+    "https://media.tenor.com/8y7u6i5o4pQAAAAC/final-blow.gif",
+]
+
+
+async def send_action_response(
+    interaction: discord.Interaction,
+    member: discord.Member,
+    emoji: str,
+    action_messages: list[str],
+    gif_urls: list[str],
+):
+    await interaction.response.send_message(
+        f"{emoji} {interaction.user.mention} "
+        f"{random.choice(action_messages)} "
+        f"{member.mention}!\n"
+        f"{random.choice(gif_urls)}"
+    )
+
 # -------------------------
 # Ready Event
 # -------------------------
@@ -115,10 +209,12 @@ async def slap(
     interaction: discord.Interaction,
     member: discord.Member
 ):
-    await interaction.response.send_message(
-        f"👋 {interaction.user.mention} "
-        f"{random.choice(slap_messages)} "
-        f"{member.mention}!"
+    await send_action_response(
+        interaction=interaction,
+        member=member,
+        emoji="👋",
+        action_messages=slap_messages,
+        gif_urls=slap_gifs,
     )
 
 @app_commands.command(
@@ -129,10 +225,12 @@ async def punch(
     interaction: discord.Interaction,
     member: discord.Member
 ):
-    await interaction.response.send_message(
-        f"🥊 {interaction.user.mention} "
-        f"{random.choice(punch_messages)} "
-        f"{member.mention}!"
+    await send_action_response(
+        interaction=interaction,
+        member=member,
+        emoji="🥊",
+        action_messages=punch_messages,
+        gif_urls=punch_gifs,
     )
 
 @app_commands.command(
@@ -143,10 +241,12 @@ async def kick(
     interaction: discord.Interaction,
     member: discord.Member
 ):
-    await interaction.response.send_message(
-        f"🦵 {interaction.user.mention} "
-        f"{random.choice(kick_messages)} "
-        f"{member.mention}!"
+    await send_action_response(
+        interaction=interaction,
+        member=member,
+        emoji="🦵",
+        action_messages=kick_messages,
+        gif_urls=kick_gifs,
     )
 
 @app_commands.command(
@@ -157,10 +257,12 @@ async def hug(
     interaction: discord.Interaction,
     member: discord.Member
 ):
-    await interaction.response.send_message(
-        f"🤗 {interaction.user.mention} "
-        f"{random.choice(hug_messages)} "
-        f"{member.mention}!"
+    await send_action_response(
+        interaction=interaction,
+        member=member,
+        emoji="🤗",
+        action_messages=hug_messages,
+        gif_urls=hug_gifs,
     )
 
 @app_commands.command(
@@ -171,10 +273,12 @@ async def pat(
     interaction: discord.Interaction,
     member: discord.Member
 ):
-    await interaction.response.send_message(
-        f"🖐️ {interaction.user.mention} "
-        f"{random.choice(pat_messages)} "
-        f"{member.mention}!"
+    await send_action_response(
+        interaction=interaction,
+        member=member,
+        emoji="🖐️",
+        action_messages=pat_messages,
+        gif_urls=pat_gifs,
     )
 
 @app_commands.command(
@@ -185,10 +289,12 @@ async def bite(
     interaction: discord.Interaction,
     member: discord.Member
 ):
-    await interaction.response.send_message(
-        f"🦷 {interaction.user.mention} "
-        f"{random.choice(bite_messages)} "
-        f"{member.mention}!"
+    await send_action_response(
+        interaction=interaction,
+        member=member,
+        emoji="🦷",
+        action_messages=bite_messages,
+        gif_urls=bite_gifs,
     )
 
 @app_commands.command(
@@ -199,10 +305,12 @@ async def kiss(
     interaction: discord.Interaction,
     member: discord.Member
 ):
-    await interaction.response.send_message(
-        f"💋 {interaction.user.mention} "
-        f"{random.choice(kiss_messages)} "
-        f"{member.mention}!"
+    await send_action_response(
+        interaction=interaction,
+        member=member,
+        emoji="💋",
+        action_messages=kiss_messages,
+        gif_urls=kiss_gifs,
     )
 
 @app_commands.command(
@@ -213,10 +321,28 @@ async def poke(
     interaction: discord.Interaction,
     member: discord.Member
 ):
-    await interaction.response.send_message(
-        f"👉 {interaction.user.mention} "
-        f"{random.choice(poke_messages)} "
-        f"{member.mention}!"
+    await send_action_response(
+        interaction=interaction,
+        member=member,
+        emoji="👉",
+        action_messages=poke_messages,
+        gif_urls=poke_gifs,
+    )
+
+@app_commands.command(
+    name="kill",
+    description="Kill someone!"
+)
+async def kill(
+    interaction: discord.Interaction,
+    member: discord.Member
+):
+    await send_action_response(
+        interaction=interaction,
+        member=member,
+        emoji="☠️",
+        action_messages=kill_messages,
+        gif_urls=kill_gifs,
     )
 
 # -------------------------
@@ -403,6 +529,7 @@ bot.tree.add_command(pat)
 bot.tree.add_command(bite)
 bot.tree.add_command(kiss)
 bot.tree.add_command(poke)
+bot.tree.add_command(kill)
 
 bot.tree.add_command(coinflip)
 bot.tree.add_command(roll)
