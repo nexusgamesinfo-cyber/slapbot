@@ -171,12 +171,19 @@ async def send_action_response(
     action_messages: list[str],
     gif_urls: list[str],
 ):
-    await interaction.response.send_message(
+    description = (
         f"{emoji} {interaction.user.mention} "
         f"{random.choice(action_messages)} "
-        f"{member.mention}!\n"
-        f"{random.choice(gif_urls)}"
+        f"{member.mention}!"
     )
+
+    embed = discord.Embed(
+        description=description,
+        color=discord.Color.random()
+    )
+    embed.set_image(url=random.choice(gif_urls))
+
+    await interaction.response.send_message(embed=embed)
 
 # -------------------------
 # Ready Event
